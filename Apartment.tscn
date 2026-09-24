@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://c6hprii6v5i6i" path="res://Scripts/Objects/Objects/Phone.tscn" id="16_vud6j"]
 [ext_resource type="PackedScene" uid="uid://82cnwpld3p4y" path="res://Scripts/Objects/Objects/Robovac.tscn" id="17_m3wsp"]
 [ext_resource type="PackedScene" uid="uid://bodthbb4guhaj" path="res://Scripts/Objects/Objects/SmartPanel.tscn" id="18_o8sn0"]
+[ext_resource type="PackedScene" path="res://Scripts/Objects/Objects/InfoTerminal.tscn" id="19_info_terminal"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_3vrxt"]
 vertices = PackedVector2Array(8, -4, 8, 4, 4, 8, -4, 8, -8, 4, -8, -4, -4, -8, 4, -8)
@@ -396,6 +397,12 @@ offset_top = 190.0
 offset_right = 193.0
 offset_bottom = 220.0
 scale = Vector2(1, 1)
+
+[node name="InfoTerminal" parent="Objects" instance=ExtResource("19_info_terminal")]
+offset_left = 650.0
+offset_top = 565.0
+offset_right = 680.0
+offset_bottom = 595.0
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(640, 360)
