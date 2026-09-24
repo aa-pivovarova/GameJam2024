@@ -1,0 +1,27 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://Scripts/Objects/Object.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://Assets/Objects/SmartPanel.png" id="2_icon"]
+[ext_resource type="Script" path="res://Scripts/Objects/Objects/InfoTerminal.gd" id="3_script"]
+[ext_resource type="Script" path="res://Scripts/Objects/ObjectAction.gd" id="4_action"]
+
+[sub_resource type="Resource" id="Resource_status"]
+script = ExtResource("4_action")
+Name = "Проверить состояние"
+Description = "Инфотерминал: системы квартиры работают штатно."
+player_function_name = "show_status"
+
+[node name="InfoTerminal" instance=ExtResource("1_base")]
+texture_normal = ExtResource("2_icon")
+texture_pressed = ExtResource("2_icon")
+texture_hover = ExtResource("2_icon")
+texture_disabled = ExtResource("2_icon")
+script = ExtResource("3_script")
+Name = "InfoTerminal"
+Actions = Array[ExtResource("4_action")]([SubResource("Resource_status")])
+
+[node name="ShowStatus" type="Button" parent="FlowContainer" index="0"]
+layout_mode = 2
+text = "Проверить состояние"
+
+[connection signal="pressed" from="FlowContainer/ShowStatus" to="." method="show_status"]
